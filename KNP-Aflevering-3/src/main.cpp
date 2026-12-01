@@ -20,7 +20,7 @@
 #include <restinio/all.hpp>
 #include <json_dto/pub.hpp>
 #include <restinio/websocket/websocket.hpp>
-
+#include <map>
 //=========================*/
 // Example data structure
 // TODO later: Replace 'book_t' with your own struct (e.g. something_t).
@@ -162,7 +162,7 @@ public:
 
 
 	// get list of all weathers (GET ALL)
-	auto on_weather_list(const restinio::request_handle_t& req, rr::route_params_t) const
+	auto on_weather_list(const restinio::request_handle_t& req, rr::route_params_t)
 	{
 		auto resp = init_resp(req->create_response());
 
@@ -171,7 +171,7 @@ public:
 		return resp.done();
 	}
 	// POST add new weather 
-	auto on_new_weather(const restinio::request_handle_t& req, rr::route_params_t) const
+	auto on_new_weather(const restinio::request_handle_t& req, rr::route_params_t)
 	{
 		auto resp = init_resp(req->create_response());
 		try {
@@ -190,7 +190,7 @@ public:
 		return resp.done();
 	}
 	// GET by ID
-	auto on_weather_get_id(const restinio::request_handle_t& req, rr::route_params_t params) const
+	auto on_weather_get_id(const restinio::request_handle_t& req, rr::route_params_t params)
 	{
 		auto resp = init_resp(req->create_response());
 		std::vector<WeatherStation_t> weather_id;
@@ -212,7 +212,7 @@ public:
 		return resp.done();
 	}
 	// GET by date
-	auto on_get_date(const restinio::request_handle_t& req, rr::route_params_t params) const
+	auto on_get_date(const restinio::request_handle_t& req, rr::route_params_t params)
 	{
 		auto resp = init_resp(req->create_response());
 		std::vector<WeatherStation_t> weather_date;
@@ -234,23 +234,17 @@ public:
 		return resp.done();
 	}
 	// GET the latest 3 weathers
-	auto on_get_three(const restinio::request_handle_t& req, rr::route_params_t params) const {
+	auto on_get_three(const restinio::request_handle_t& req, rr::route_params_t params)  {
 		auto resp = init_resp(req->create_response());
 
 		try {
-			// make vector
-			std::vector<WeatherStation_t> weather_three(std::min<std::size_t>(3, m_weather_collection.size()));
-
 			// sort from begin to end date and copy to weather_three
-			std::partial_sort_copy(
-				m_weather_collection.begin(),
-				m_weather_collection.end(),
-				weather_three.begin(),
-				weather_three.end(),
-				[&](const auto& a, const auto& b) {
-					return (a.m_date) > (b.m_date);
-				}
+			size_t count = std::min<std::size_t>(3, m_weather_collection.size());
+			std::vector<WeatherStation_t> weather_three(
+				m_weather_collection.end() - count,
+				m_weather_collection.end()
 			);
+
 
 			resp.set_body(json_dto::to_json(weather_three));
 		}
@@ -261,7 +255,7 @@ public:
 		return resp.done();
 	}
 	// put by id (edit)
-	auto on_put_id(const restinio::request_handle_t& req, rr::route_params_t params) const {
+	auto on_put_id(const restinio::request_handle_t& req, rr::route_params_t params)  {
 		auto resp = init_resp(req->create_response());
 		std::vector<WeatherStation_t> weather_id;
 		auto id = restinio::utils::unescape_percent_encoding(params["id"]);
@@ -290,7 +284,7 @@ public:
 	}
 
 	// DELETE by id
-	auto on_delete_id(const restinio::request_handle_t& req, rr::route_params_t params) const {
+	auto on_delete_id(const restinio::request_handle_t& req, rr::route_params_t params)  {
 		auto resp = init_resp(req->create_response());
 		auto id = restinio::utils::unescape_percent_encoding(params["id"]);
 
@@ -364,15 +358,18 @@ auto server_handler(weather_collection_t & weather_collection) //replace book_ .
 	// all routing here
 	router->http_get("/", by(&weather_handler_t::on_weather_list));
 	router->http_post("/", by(&weather_handler_t::on_new_weather));
+
 	router->add_handler(restinio::http_method_options(), "/", by(&weather_handler_t::options));
 	router->http_get("/three", by(&weather_handler_t::on_get_three));
 	router->http_get("/chat", by(&weather_handler_t::on_live_update));
 	router->http_get("/date/:date", by(&weather_handler_t::on_get_date));
+
+
 	router->http_get("/:id", by(&weather_handler_t::on_weather_get_id));
-	router->http_put("/:id", by(&weather_handler_t::on_put_id));
+	router->http_put(R"(/:id(\d+))", by(&weather_handler_t::on_put_id));
+
 	router->add_handler(restinio::http_method_options(), R"(/:id(\d+))", by(&weather_handler_t::options));
-	router->add_handler(restinio::http_method_options(), "/", by(&weather_handler_t::options));
-	router->http_delete("/:id", by(&weather_handler_t::on_delete_id));
+	router->http_delete(R"(/:id(\d+))", by(&weather_handler_t::on_delete_id));
 
 
 
@@ -395,12 +392,6 @@ int main()
 			restinio::asio_timer_manager_t,
 			restinio::single_threaded_ostream_logger_t,
 			router_t >;
-
-		//=========================*/
-		// TODO later: Replace this hardcoded collection with your own initial values
-		//=========================*/
-
-
 		// test code for weather station, initial values for the collection
 		WeatherStation_t w1{1, "20251105", "12:53", Place_t{"Oslo", 13.75, 100.5}, 22, 50};
 		WeatherStation_t w2{2, "20260423", "16:30", Place_t{"Berlin", 52.52, 13.40}, 20, 40};

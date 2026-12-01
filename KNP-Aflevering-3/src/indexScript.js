@@ -54,17 +54,19 @@ function clearInputFields() {
 }
 function Put() {
     if (inputId.value == "" || inputDate.value == "" || inputTime.value == "" || inputPlaceName.value == "" || inputLatitude.value == "" || inputLongitude.value == "" || inputTemperature.value == "" || inputHum.value == "") {
-        feedback.innerHTML = "Fill all input fields if you wanna change/add something dummy!";
+        feedback.innerHTML = "Fill all input fields if you wanna change/add something!";
         return;
     }
     axios.put(ip + ":8080/" + inputId.value, makeData()).then(response => {
         console.log("PUT OK", response.data);
         feedback.innerHTML = "Updated Successfully!";
-    })
+    }).catch(error => {
+        console.error("PUT failed: ", error);
+    });
 }
 function Post() {
     if (inputId.value == "" || inputDate.value == "" || inputTime.value == "" || inputPlaceName.value == "" || inputLatitude.value == "" || inputLongitude.value == "" || inputTemperature.value == "" || inputHum.value == "") {
-        feedback.innerHTML = "Fill all input fields if you wanna add something dummy!";
+        feedback.innerHTML = "Fill all input fields if you wanna add something!";
         return;
     }
     axios.post(ip + ":8080/", makeData())
@@ -122,7 +124,9 @@ function GetAll() {
             
         });
         updateChart(res.data);
-    })
+    }).catch(error => {
+        console.error("GET failed: ", error);
+    });
 
 }
 function GetByDate() {
@@ -150,7 +154,9 @@ function GetByDate() {
            
         })
         updateChart(res.data);
-    })
+    }).catch(error => {
+        console.error("GET failed: ", error);
+    });
 
 }
 function GetByID() {
@@ -177,7 +183,9 @@ function GetByID() {
           
         })
          updateChart(res.data);
-    })
+    }).catch(error => {
+        console.error("GET failed: ", error);
+    });
 
 }
 function GetThree() {
@@ -202,7 +210,9 @@ function GetThree() {
             )
         })
          updateChart(res.data);
-    })
+    }).catch(error => {
+        console.error("GET failed: ", error);
+    });
 
 
 }
