@@ -356,10 +356,10 @@ auto server_handler(weather_collection_t & weather_collection) //replace book_ .
 	router->add_handler(restinio::http_method_options(), "/", by(&weather_handler_t::options));
 	router->http_get("/three", by(&weather_handler_t::on_get_three));
 	router->http_get("/chat", by(&weather_handler_t::on_live_update));
-	router->http_get("/date/:date", by(&weather_handler_t::on_get_date));
+	router->http_get(R"(/date/:date)", by(&weather_handler_t::on_get_date));
 
 
-	router->http_get("/:id", by(&weather_handler_t::on_weather_get_id));
+	router->http_get(R"(/:id(\d+))", by(&weather_handler_t::on_weather_get_id));
 	router->http_put(R"(/:id(\d+))", by(&weather_handler_t::on_put_id));
 
 	router->add_handler(restinio::http_method_options(), R"(/:id(\d+))", by(&weather_handler_t::options));
