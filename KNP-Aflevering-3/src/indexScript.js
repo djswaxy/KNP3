@@ -65,7 +65,7 @@ function Put() {
         return;
     }
     // put request with axios
-    axios.put(ip + ":8080/" + inputId.value, makeData()).then(response => {
+    axios.put("http://"+ip+":8080/" + inputId.value, makeData()).then(response => {
         console.log("PUT OK", response.data);
         feedback.innerHTML = "Updated Successfully!";
     }).catch(error => { // error handling
@@ -90,7 +90,7 @@ function Post() {
 }
 // Delete function
 function Delete() {
-    axios.delete(ip + ":8080/" + inputId.value) // delete request with axios
+    axios.delete("http://"+ip + ":8080/" + inputId.value) // delete request with axios
         .then(response => {
             console.log("DELETE OK", response.data);
             feedback.innerHTML = "Deleted Successfully!";
@@ -119,7 +119,7 @@ function makeData() {
 }
 // Get function for all
 function GetAll() {
-    axios.get(ip+":8080/").then(res => {
+    axios.get("http://"+ip+":8080/").then(res => {
         console.log(res.data);
 
         // put data in table
@@ -147,7 +147,7 @@ function GetAll() {
 }
 // Get function by date
 function GetByDate() {
-    axios.get(ip+":8080/date/"+inputDate.value).then(res => {
+    axios.get("http://"+ip+":8080/date/"+inputDate.value).then(res => {
         console.log(res.data);
 
         // put data in table
@@ -174,7 +174,7 @@ function GetByDate() {
 }
 // Get function by id
 function GetByID() {
-    axios.get(ip+":8080/"+inputId.value).then(res => {
+    axios.get("http://"+ip+":8080/"+inputId.value).then(res => {
         // put data in table
         document.querySelector("#outputTable tbody").innerHTML = "";
         // adding each entry into the table so we can view it
@@ -199,7 +199,7 @@ function GetByID() {
 }
 // Function to get the latest 3 readings, returns the last 3 added to the vector in our main.cpp
 function GetThree() {
-    axios.get(ip+":8080/three").then(res => {
+    axios.get("http://"+ip+":8080/three").then(res => {
         // put data in table
         document.querySelector("#outputTable tbody").innerHTML = "";
         // adding each entry into the table so we can view it
