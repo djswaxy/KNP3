@@ -221,7 +221,7 @@ function addRow(id, date, time, placeName, latitude, longitude, temperature, hum
 }
 
 function connectWebSocket() {
-    const socket = new WebSocket("ws://0.0.0.0:8080/chat");
+    const socket = new WebSocket("ws://172.16.15.2:8080/chat");
 
     socket.addEventListener("open", function(event) {   
         statusp.innerHTML = "WebSocket is connected";
