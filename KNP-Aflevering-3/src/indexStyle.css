@@ -14,14 +14,7 @@
 .centerme {
     align-items: center;
 }
-img {
-    width: 10%;
-    height: 15%;
-    position: absolute;
-    top: -2%;
-    left: 65%;
-    z-index: 50;
-}
+
 h1 {
     text-align: center;
 }
@@ -56,14 +49,14 @@ table, td, th {
 }
 th {
     color: white;
-    text-shadow: 2px 2px 2px gold;
+
     background-color: green;
 }
 button {
     margin: 3px;
     background-color: green;
     color: white;
-    text-shadow: 2px 2px 2px gold;
+
     border-radius: 5px;
 }
 input {
@@ -99,7 +92,6 @@ input {
     margin: 3px;
     background-color: rgb(211, 240, 255);
     color: black;
-    text-shadow: 2px 2px 2px gold;
     border-radius: 5px;
 }
 #chartDiv {
