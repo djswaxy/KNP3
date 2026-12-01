@@ -21,10 +21,6 @@
 #include <json_dto/pub.hpp>
 #include <restinio/websocket/websocket.hpp>
 #include <map>
-//=========================*/
-// Example data structure
-// TODO later: Replace 'book_t' with your own struct (e.g. something_t).
-//=========================*/
 
 struct Place_t {
 	// name
@@ -101,7 +97,6 @@ using ws_registry_t = std::map< std::uint64_t, rws::ws_handle_t >; // Alias for 
 
 //=========================*/
 // HTTP handler class
-// TODO later: Rename/modify methods for your data model
 //=========================*/
 class weather_handler_t
 {
@@ -313,15 +308,15 @@ public:
 	}
 
 private:
-	weather_collection_t & m_weather_collection;  // TODO: Replace 'book_collection_t', m_books with your own ..
+	weather_collection_t & m_weather_collection;
 	ws_registry_t m_registry; // websocket registry
 	template <typename RESP>
 	static RESP init_resp(RESP resp) // you already have this function
 	{
 		resp.append_header("Server", "RESTinio sample server") // same as before
 			.append_header_date_field()  // same as before
-			.append_header("Content-Type", "application/json") //Todo: Change to "application/json"
-			.append_header(restinio::http_field::access_control_allow_origin, "*");  //Todo: add this line to enable CORS - all origin allowed
+			.append_header("Content-Type", "application/json")
+			.append_header(restinio::http_field::access_control_allow_origin, "*");
 		return resp;
 	}
 
@@ -341,7 +336,6 @@ private:
 
 //=========================*/
 // Router setup
-// TODO later: Add new endpoints for your project (HTTP POST, PUT, etc.) - we will learn gradually in lecture KNP module2
 //=========================*/
 auto server_handler(weather_collection_t & weather_collection) //replace book_ ..
 {
