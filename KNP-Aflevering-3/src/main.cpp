@@ -232,6 +232,7 @@ public:
 	// put by id (edit)
 	auto on_put_id(const restinio::request_handle_t& req, rr::route_params_t params)  {
 		auto resp = init_resp(req->create_response());
+
 		try {
 			std::vector<WeatherStation_t> weather_id;
 			auto id = restinio::utils::unescape_percent_encoding(params["id"]);
@@ -246,7 +247,8 @@ public:
 					sendMessage("PUT: id = " + id);
 				}
 				else {
-					weather_id.push_back(b);
+					resp.header().status_line(restinio::status_not_found());
+					return resp.done();
 				}
 			}
 			resp.set_body(json_dto::to_json(weather_id));
