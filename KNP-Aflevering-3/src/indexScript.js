@@ -11,9 +11,11 @@ const feedback = document.getElementById('feedback');
 const liveupdate = document.getElementById('liveupdate');
 const statusp = document.getElementById('statusp');
 
+// empty arrays for chart values
 let xValues = [];
 let yValues = [];
 
+// declare chart
 const TheChart = new Chart("myChart", {
   type: "line",
   data: {
@@ -27,7 +29,7 @@ const TheChart = new Chart("myChart", {
   },
   options:{}
 });
-
+// helper update function for the chart, each time data is read(GET) it updates the chart with the new information
 function updateChart(data) {
     xValues.length = 0;
     yValues.length = 0;
@@ -40,6 +42,7 @@ function updateChart(data) {
     TheChart.update();
 }
 
+// Function to clear the input fields with a button
 function clearInputFields() {
     inputId.value = "";
     inputDate.value = "";
@@ -52,41 +55,49 @@ function clearInputFields() {
     feedback.innerHTML = "";
 
 }
+// Put function to change data
 function Put() {
+    // check that all input fields are filled
     if (inputId.value == "" || inputDate.value == "" || inputTime.value == "" || inputPlaceName.value == "" || inputLatitude.value == "" || inputLongitude.value == "" || inputTemperature.value == "" || inputHum.value == "") {
         feedback.innerHTML = "Fill all input fields if you wanna change/add something!";
         return;
     }
+    // put request with axios
     axios.put(ip + ":8080/" + inputId.value, makeData()).then(response => {
         console.log("PUT OK", response.data);
         feedback.innerHTML = "Updated Successfully!";
-    }).catch(error => {
+    }).catch(error => { // error handling
         console.error("PUT failed: ", error);
     });
 }
+// Post function to send new data
 function Post() {
+    // check that all input fields are filled
     if (inputId.value == "" || inputDate.value == "" || inputTime.value == "" || inputPlaceName.value == "" || inputLatitude.value == "" || inputLongitude.value == "" || inputTemperature.value == "" || inputHum.value == "") {
         feedback.innerHTML = "Fill all input fields if you wanna add something!";
         return;
     }
+    // post request with axios
     axios.post("http://"+ip+":8080/", makeData())
         .then(response => {
             console.log("POST OK", response.data);
         })
-        .catch(error => {
+        .catch(error => { // error handling
             console.error("POST failed", error);
         });
 }
+// Delete function
 function Delete() {
-    axios.delete(ip + ":8080/" + inputId.value)
+    axios.delete(ip + ":8080/" + inputId.value) // delete request with axios
         .then(response => {
             console.log("DELETE OK", response.data);
             feedback.innerHTML = "Deleted Successfully!";
         })
-        .catch(error => {
+        .catch(error => { // error handling
             console.error("DELETE failed", error);
         });
 }
+// Helper function to take input field values and put it into a json object
 function makeData() {
     let data = {
         "id": parseInt(inputId.value),
@@ -104,12 +115,14 @@ function makeData() {
     return data;
 
 }
+// Get function for all
 function GetAll() {
     axios.get(ip+":8080/").then(res => {
         console.log(res.data);
 
         // put data in table
-        document.querySelector("tbody").innerHTML = "";
+        document.querySelector("tbody").innerHTML = ""; // clear table first
+        // adding each entry into the table so we can view it
         res.data.forEach(element => {
             addRow(
                 element.id,
@@ -123,24 +136,22 @@ function GetAll() {
             );
             
         });
+        // update our chart with the new data
         updateChart(res.data);
-    }).catch(error => {
+    }).catch(error => { // error handling
         console.error("GET failed: ", error);
     });
 
 }
+// Get function by date
 function GetByDate() {
     axios.get(ip+":8080/date/"+inputDate.value).then(res => {
         console.log(res.data);
 
         // put data in table
         document.querySelector("#outputTable tbody").innerHTML = "";
+        // adding each entry into the table so we can view it
         res.data.forEach(element => {
-
-            // time
-            // place {placename, lat, lon}
-            // tmp
-            // hum
             addRow(
                 element.id,
                 element.date,
@@ -151,24 +162,20 @@ function GetByDate() {
                 element.tmp,
                 element.hum
             )
-           
         })
+        // update our chart with the new data
         updateChart(res.data);
     }).catch(error => {
         console.error("GET failed: ", error);
     });
 
 }
+// Get function by id
 function GetByID() {
     axios.get(ip+":8080/"+inputId.value).then(res => {
-        console.log(res.data);
-        console.log(res.status);
-        console.log(res.statusText);
-        console.log(res.headers);
-        console.log(res.config);
         // put data in table
         document.querySelector("#outputTable tbody").innerHTML = "";
-
+        // adding each entry into the table so we can view it
         res.data.forEach(element => {
             addRow(
                 element.id,
@@ -180,23 +187,20 @@ function GetByID() {
                 element.tmp,
                 element.hum
             )
-          
         })
+        // update our chart with the new data
          updateChart(res.data);
-    }).catch(error => {
+    }).catch(error => { // error handling
         console.error("GET failed: ", error);
     });
 
 }
+// Function to get the latest 3 readings, returns the last 3 added to the vector in our main.cpp
 function GetThree() {
     axios.get(ip+":8080/three").then(res => {
-        console.log(res.data);
-        console.log(res.status);
-        console.log(res.statusText);
-        console.log(res.headers);
-        console.log(res.config);
         // put data in table
         document.querySelector("#outputTable tbody").innerHTML = "";
+        // adding each entry into the table so we can view it
         res.data.forEach(element => {
             addRow(
                 element.id,
@@ -209,17 +213,19 @@ function GetThree() {
                 element.hum
             )
         })
+        // update our chart with the new data
          updateChart(res.data);
-    }).catch(error => {
+    }).catch(error => { // error handling
         console.error("GET failed: ", error);
     });
 
 
 }
-
+// Helper function to add a row with the readings
 function addRow(id, date, time, placeName, latitude, longitude, temperature, humidity) {
-    const tableBody = document.querySelector("#outputTable tbody");
-    const row = tableBody.insertRow();
+    const tableBody = document.querySelector("#outputTable tbody"); // find our table
+    const row = tableBody.insertRow(); // add a new empty row
+    // insert the values into the correct cells
     row.insertCell(0).innerHTML = id;
     row.insertCell(1).innerHTML = date;
     row.insertCell(2).innerHTML = time;
@@ -229,23 +235,27 @@ function addRow(id, date, time, placeName, latitude, longitude, temperature, hum
     row.insertCell(6).innerHTML = temperature.toFixed(2);
     row.insertCell(7).innerHTML = humidity.toFixed(2);
 }
-
+// websocket connection
 function connectWebSocket() {
+    // connect to right socket, here ws://172.16.15.2:8080/chat is our websocket to the pi
     const socket = new WebSocket("ws://"+ip+":8080/chat");
-
+    // on open websoket
     socket.addEventListener("open", function(event) {   
         statusp.innerHTML = "WebSocket is connected";
     });
+    // when we get a websocket message put it in the liveupdate
     socket.addEventListener("message", function(event) {
         console.log("WebSocket message received:", event.data);
         liveupdate.innerHTML = event.data;
-        // get data via http
+        // get data via http when there is change
         GetAll();
     });
+    // error handling
     socket.onerror = function(event) {
         console.error("WebSocket error: " + event);
         statusp.innerHTML = "WebSocket error: " + event;
     };
+    // on close
     socket.onclose = function(event) {
         console.log("WebSocket is closed");
         statusp.innerHTML = "WebSocket is closed";
