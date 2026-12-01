@@ -6,7 +6,7 @@ const inputLatitude = document.getElementById('inputLatitude');
 const inputLongitude = document.getElementById('inputLongitude');
 const inputTemperature = document.getElementById('inputTemperature');
 const inputHum = document.getElementById('inputHum');
-const ip = "http://172.16.15.2"
+const ip = "172.16.15.2"
 const feedback = document.getElementById('feedback');
 const liveupdate = document.getElementById('liveupdate');
 const statusp = document.getElementById('statusp');
@@ -69,7 +69,7 @@ function Post() {
         feedback.innerHTML = "Fill all input fields if you wanna add something!";
         return;
     }
-    axios.post(ip + ":8080/", makeData())
+    axios.post("http://"+ip+":8080/", makeData())
         .then(response => {
             console.log("POST OK", response.data);
         })
@@ -231,7 +231,7 @@ function addRow(id, date, time, placeName, latitude, longitude, temperature, hum
 }
 
 function connectWebSocket() {
-    const socket = new WebSocket("ws://172.16.15.2:8080/chat");
+    const socket = new WebSocket("ws://"+ip+":8080/chat");
 
     socket.addEventListener("open", function(event) {   
         statusp.innerHTML = "WebSocket is connected";
