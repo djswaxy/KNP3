@@ -6,10 +6,12 @@ const inputLatitude = document.getElementById('inputLatitude');
 const inputLongitude = document.getElementById('inputLongitude');
 const inputTemperature = document.getElementById('inputTemperature');
 const inputHum = document.getElementById('inputHum');
-const ip = "172.16.15.2"
 const feedback = document.getElementById('feedback');
 const liveupdate = document.getElementById('liveupdate');
 const statusp = document.getElementById('statusp');
+// ip for raspberry pi
+const ip = "172.16.15.2"
+
 
 // empty arrays for chart values
 let xValues = [];
