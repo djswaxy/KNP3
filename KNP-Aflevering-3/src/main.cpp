@@ -1,20 +1,4 @@
-/*
- * KNP module 2 Sample starter code using Restinio library (HTTP with C++) for Client-Server
- * and you can also use this in your PRJ3 project
- * Underviser: "Jenny" Jung Min Kim
- *
- * Purpose:
- *   Minimal example showing how to use the Restinio library to handle HTTP protocol and
- *   HTTP-based Client–Server communication. 
- *   (You’ll learn HTTP and implementations in detail in November in the KNP course.)
- *
- * IMPORTANT — Adapt for your PRJ3 project:
- *   ( You will learn these steps in KNP module 2 gradually)
- *   1) Replace book_t/book_collection/book_collection_t/book_handler_t
- *      with your own data structure, collections, and handlers. 
- *   2) Update the initial values in main() to match your data and logic.
- *   3) Add the HTTP endpoints you need (GET/POST/PUT/DELETE, etc.).
- */
+// GRP 44
 
 #include <iostream>
 #include <restinio/all.hpp>
@@ -90,10 +74,6 @@ using traits_t =
 		restinio::single_threaded_ostream_logger_t,
 		router_t>;
 using ws_registry_t = std::map< std::uint64_t, rws::ws_handle_t >; // Alias for container with stored websocket handles.
-
-
-
-
 
 //=========================*/
 // HTTP handler class
@@ -358,21 +338,14 @@ auto server_handler(weather_collection_t & weather_collection) //replace book_ .
 	router->http_get("/chat", by(&weather_handler_t::on_live_update));
 	router->http_get(R"(/date/:date)", by(&weather_handler_t::on_get_date));
 
-
 	router->http_get(R"(/:id(\d+))", by(&weather_handler_t::on_weather_get_id));
 	router->http_put(R"(/:id(\d+))", by(&weather_handler_t::on_put_id));
 
 	router->add_handler(restinio::http_method_options(), R"(/:id(\d+))", by(&weather_handler_t::options));
 	router->http_delete(R"(/:id(\d+))", by(&weather_handler_t::on_delete_id));
 
-
-
-
-	
-
 	return router;
 }
-
 //=========================*/
 // Main entry point
 //=========================*/
