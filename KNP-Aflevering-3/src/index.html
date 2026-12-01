@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Station Control Panel</title>
+    <link rel="stylesheet" href="indexStyle.css">
+</head>
+<body>
+<h2>Emil Østberg's</h2>
+<h1>Weather Station Control Panel</h1>
+
+<img src="link.gif" alt="link">
+
+
+
+
+<div id="mainContainer">
+    <div id="mainLeft">
+        <h3>Input</h3>
+        
+        <div id="inputsDiv">
+            <button onclick="clearInputFields()">CLEAR INPUTS</button>
+            <input type="text" id="inputId" placeholder="id - int">
+            <input type="text" id="inputDate" placeholder="date - string">
+            <input type="text" id="inputTime" placeholder="time - string">
+            <input type="text" id="inputPlaceName" placeholder="place name - string">
+            <input type="text" id="inputLatitude" placeholder="latitude - float">
+            <input type="text" id="inputLongitude" placeholder="longitude - float">
+            <input type="text" id="inputHum" placeholder="humidity - int">
+            <input type="text" id="inputTemperature" placeholder="temperature - float">
+        </div>
+        <div id="buttonsDiv">
+            <button onclick="Post()" id="POSTbutton">POST</button>
+            <button onclick="GetAll() "id="GETButton">GET ALL</button>
+            <button onclick="GetByDate() "id="GETDateButton">GET BY DATE</button>
+            <button onclick="GetByID() "id="GETIDButton">GET BY ID</button>
+            <button onclick="GetThree() "id="GETThreeButton">GET LATEST THREE</button>
+            <button onclick="Put() "id="PUTbutton">PUT</button>
+            <button onclick="Delete() "id="DELETEButton">DELETE BY ID</button>
+        </div>
+        <div id="bottomLeftDiv">
+        <p id="feedback"></p>
+        <button id="wsbutton" onclick="connectWebSocket()" id="connectWSButton">CONNECT WEBSOCKET</button>
+        <p id="statusp">Not connected</p>
+        </div>
+       
+
+    </div>
+    <div id="mainRight">
+        <h3>Output</h3>
+        <table id="outputTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Place Name</th>
+                <th>Latitude°</th>
+                <th>Longitude°</th>
+                <th>Temperature °C</th>
+                <th>Humidity %</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+        <div id="chartDiv">
+            <h3>Live temperature chart</h3>
+            <canvas id="myChart"></canvas>
+          
+        </div>
+        <div id="websocketDiv">
+            <h3>Live update from WS: </h3>
+            <i id="liveupdate"></i>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="indexScript.js"></script>
+</body>
+</html>

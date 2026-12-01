@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "jquery": "^4.1.0",
+    "tabulator": "^0.2.40"
+  }
+}

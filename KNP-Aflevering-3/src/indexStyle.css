@@ -1,0 +1,115 @@
+#mainContainer {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+.rowme {
+    display: flex;
+    flex-direction: row;
+}
+.colme {
+    display: flex;
+    flex-direction: column;
+}
+.centerme {
+    align-items: center;
+}
+img {
+    width: 10%;
+    height: 15%;
+    position: absolute;
+    top: -2%;
+    left: 65%;
+    z-index: 50;
+}
+h1 {
+    text-align: center;
+}
+h2 {
+    text-align: center;
+}
+h3 {
+    text-align: center;
+}
+p {
+    text-align: center;
+}
+input {
+    width: 50%;
+    margin: 5px 5px 5px 5px;
+}
+#mainLeft {
+    width: 50%;
+    align-items: center;
+}
+#mainRight {
+    width: 50%;
+
+}
+table, td, th {
+    border: 1px solid black;
+
+}
+#outputTable {
+    align-items: center;
+    justify-self: center;
+}
+th {
+    color: white;
+    text-shadow: 2px 2px 2px gold;
+    background-color: green;
+}
+button {
+    margin: 3px;
+    background-color: green;
+    color: white;
+    text-shadow: 2px 2px 2px gold;
+    border-radius: 5px;
+}
+input {
+    border: 1px solid darkgreen;
+
+}
+#inputsDiv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#buttonsDiv {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+#error {
+    color: red;
+    text-align: center;
+    font-size: 20px;
+    font-family: "Courier New", Courier, monospace;
+}
+#bottomLeftDiv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#wsbutton {
+    justify-self: center;
+    align-self: center;
+    margin: 3px;
+    background-color: rgb(211, 240, 255);
+    color: black;
+    text-shadow: 2px 2px 2px gold;
+    border-radius: 5px;
+}
+#chartDiv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#myChart {
+    width: 150px;
+    height: 100px;
+    max-width: 300px;
+    max-height: 300px;
+}
