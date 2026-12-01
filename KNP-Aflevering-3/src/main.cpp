@@ -240,7 +240,6 @@ public:
 			for (std::size_t i = 0; i < m_weather_collection.size(); i++) {
 				const auto & b = m_weather_collection[i]; // b is current element in weather collection
 				if (b.m_id == std::stoi(id)) { // we find a matching id!
-
 					auto updated = json_dto::from_json<WeatherStation_t>(req->body()); // go from json to c++ syntax
 					m_weather_collection[i] = updated; // set the rest of the data from client to the new data for that entry
 					// websocket add here

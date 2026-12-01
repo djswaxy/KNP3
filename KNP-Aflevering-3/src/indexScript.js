@@ -70,6 +70,7 @@ function Put() {
         feedback.innerHTML = "Updated Successfully!";
     }).catch(error => { // error handling
         console.error("PUT failed: ", error);
+        feedback.innerHTML = "Put error!";
     });
 }
 // Post function to send new data
@@ -83,9 +84,11 @@ function Post() {
     axios.post("http://"+ip+":8080/", makeData())
         .then(response => {
             console.log("POST OK", response.data);
+            feedback.innerHTML = "Posted Successfully!";
         })
         .catch(error => { // error handling
             console.error("POST failed", error);
+            feedback.innerHTML = "Post error!";
         });
 }
 // Delete function
@@ -97,6 +100,7 @@ function Delete() {
         })
         .catch(error => { // error handling
             console.error("DELETE failed", error);
+            feedback.innerHTML = "Delete error!";
         });
 }
 // Helper function to take input field values and put it into a json object
@@ -136,7 +140,6 @@ function GetAll() {
                 element.tmp,
                 element.hum
             );
-            
         });
         // update our chart with the new data
         updateChart(res.data);
