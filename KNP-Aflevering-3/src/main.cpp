@@ -252,10 +252,10 @@ public:
 	// put by id (edit)
 	auto on_put_id(const restinio::request_handle_t& req, rr::route_params_t params)  {
 		auto resp = init_resp(req->create_response());
-		std::vector<WeatherStation_t> weather_id;
-		auto id = restinio::utils::unescape_percent_encoding(params["id"]);
-
 		try {
+			std::vector<WeatherStation_t> weather_id;
+			auto id = restinio::utils::unescape_percent_encoding(params["id"]);
+			
 			for (std::size_t i = 0; i < m_weather_collection.size(); i++) {
 				const auto & b = m_weather_collection[i];
 				auto updated = json_dto::from_json<WeatherStation_t>(req->body());
